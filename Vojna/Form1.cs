@@ -38,7 +38,7 @@ namespace Vojna
             racunalnik = new Igralec("Računalnik", r);
 
             // razdeli karte 26/26
-            for (int i = 0; i < kup.Count; i++)
+            for (int i = 0; i < 52; i++)
             {
                 if (i % 2 == 0)
                     igralec.VzemiKarto(kup.Deli());
@@ -108,12 +108,12 @@ namespace Vojna
             if (rez > 0)
             {
                 igralec.DodajNaStranskiKup(runda);
-                lstLog.Items.Insert(0, "Igralec zmaga rundo!");
+                lstLog.Items.Insert(0, "✨ Igralec zmaga rundo! ✨");
             }
             else if (rez < 0)
             {
                 racunalnik.DodajNaStranskiKup(runda);
-                lstLog.Items.Insert(0, "Računalnik zmaga rundo!");
+                lstLog.Items.Insert(0, "💀 Računalnik zmaga rundo! 💀");
             }
             else
             {
@@ -136,6 +136,7 @@ namespace Vojna
             //kup kart za stranski dek
             List<Karta> dodatne = new List<Karta>();
 
+            //izenaceno
             for (int i = 0; i < 3; i++)
             {
                 var p = igralec.DajZgornjoKarto();
@@ -159,25 +160,26 @@ namespace Vojna
 
             pbIgralec.Image = pOdlocilna.Slika;
             pbRacunalnik.Image = cOdlocilna.Slika;
-
+            lstLog.Items.Insert(0, "");
             lstLog.Items.Insert(0, $"VOJNA: {pOdlocilna.Ime} proti {cOdlocilna.Ime}");
 
             //primerjamo karte in dobimo razultat kdo je zmagal 
             int rez = primerjalnik.Compare(pOdlocilna, cOdlocilna);
 
+
             if (rez > 0)
             {
-                //igralec je zmagal
+                //igralec je zmagal vojno
                 igralec.DodajNaStranskiKup(trenutniKup);
                 igralec.DodajNaStranskiKup(dodatne);
-                lstLog.Items.Insert(0, "Igralec zmaga vojno!");
+                lstLog.Items.Insert(0, "✨ Igralec zmaga vojno! ✨");
             }
             else if (rez < 0)
             {
-                //racunalnik je zmagal
+                //racunalnik je zmagal vojno
                 racunalnik.DodajNaStranskiKup(trenutniKup);
                 racunalnik.DodajNaStranskiKup(dodatne);
-                lstLog.Items.Insert(0, "Računalnik zmaga vojno!");
+                lstLog.Items.Insert(0, "💀 Računalnik zmaga vojno! 💀");
             }
             else
             {
@@ -236,6 +238,8 @@ namespace Vojna
             lblRacunalnikStranski.Hide();
             lblIgralecStranski.Hide();
             btnResetGame.Hide();
+            btnPravila.Hide();
+
         }
 
         public void ShowAllBtn()
@@ -247,6 +251,12 @@ namespace Vojna
             lblRacunalnikStranski.Show();
             lblIgralecStranski.Show();
             lstLog.Show();
+            btnPravila.Show();
+        }
+
+        private void btnPravila_Click(object sender, EventArgs e)
+        {
+            Pravila.Pokazi();
         }
     }
 }

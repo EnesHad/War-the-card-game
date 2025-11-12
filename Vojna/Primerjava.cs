@@ -15,11 +15,6 @@ namespace Vojna
                 return -1;
             if (x.Vrednost > y.Vrednost)
                 return 1;
-            //barve primerja samo, če sta vrednosti enaki
-            if (x.Znak < y.Znak)
-                return -1;
-            if (x.Znak > y.Znak)
-                return 1;
             return 0;
 
         }

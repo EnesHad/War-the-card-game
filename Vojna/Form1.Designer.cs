@@ -40,6 +40,7 @@
             lblIgralecStranski = new Label();
             lblRacunalnikStranski = new Label();
             btnResetGame = new Button();
+            btnPravila = new Button();
             ((System.ComponentModel.ISupportInitialize)pbIgralecStranskiKup).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbIgralec).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbRacunalnikStranskiKup).BeginInit();
@@ -84,7 +85,8 @@
             // 
             // btnNovaIgra
             // 
-            btnNovaIgra.Location = new Point(239, 259);
+            btnNovaIgra.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold);
+            btnNovaIgra.Location = new Point(156, 259);
             btnNovaIgra.Name = "btnNovaIgra";
             btnNovaIgra.Size = new Size(105, 46);
             btnNovaIgra.TabIndex = 6;
@@ -94,6 +96,7 @@
             // 
             // btnIgraj
             // 
+            btnIgraj.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold);
             btnIgraj.Location = new Point(239, 259);
             btnIgraj.Name = "btnIgraj";
             btnIgraj.Size = new Size(105, 46);
@@ -124,13 +127,13 @@
             // 
             // lstLog
             // 
-            lstLog.Font = new Font("Yu Gothic", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lstLog.Font = new Font("Tempus Sans ITC", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lstLog.FormattingEnabled = true;
-            lstLog.ItemHeight = 17;
+            lstLog.ItemHeight = 20;
             lstLog.Items.AddRange(new object[] { "PRAVILA IGRE VOJNA:", "", "Igralca dobita polovico kupa kart.", "Oba hkrati pokažeta zgornjo karto.", "Tisti z višjo karto zmaga rundo in dobi obe karti.", "", "Če sta karte enaki vrednosti, pride do vojne:", "  -Oba igralca pokažeta četrto karto iz kupa", "  -Zmagovalec dobi vse karte, ki so bile dane v rundi.", "", "Dobljene karte se dajo na stranski kup. ", "Zmagovalec je tisti ki ima največ kart v stranskem kupu", "", "Začni igrati in osvoji svojo prvo zmago" });
-            lstLog.Location = new Point(378, 73);
+            lstLog.Location = new Point(365, 73);
             lstLog.Name = "lstLog";
-            lstLog.Size = new Size(376, 412);
+            lstLog.Size = new Size(427, 404);
             lstLog.TabIndex = 12;
             // 
             // lblIgralecStranski
@@ -140,9 +143,9 @@
             lblIgralecStranski.Font = new Font("Tempus Sans ITC", 18F, FontStyle.Bold);
             lblIgralecStranski.Location = new Point(110, 484);
             lblIgralecStranski.Name = "lblIgralecStranski";
-            lblIgralecStranski.Size = new Size(38, 31);
+            lblIgralecStranski.Size = new Size(58, 31);
             lblIgralecStranski.TabIndex = 13;
-            lblIgralecStranski.Text = "12";
+            lblIgralecStranski.Text = "Test";
             // 
             // lblRacunalnikStranski
             // 
@@ -151,25 +154,39 @@
             lblRacunalnikStranski.Font = new Font("Tempus Sans ITC", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRacunalnikStranski.Location = new Point(110, 39);
             lblRacunalnikStranski.Name = "lblRacunalnikStranski";
-            lblRacunalnikStranski.Size = new Size(38, 31);
+            lblRacunalnikStranski.Size = new Size(58, 31);
             lblRacunalnikStranski.TabIndex = 14;
-            lblRacunalnikStranski.Text = "12";
+            lblRacunalnikStranski.Text = "Test";
             // 
             // btnResetGame
             // 
+            btnResetGame.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold);
             btnResetGame.Location = new Point(80, 259);
             btnResetGame.Name = "btnResetGame";
             btnResetGame.Size = new Size(105, 46);
             btnResetGame.TabIndex = 15;
-            btnResetGame.Text = "Igraj Znova";
+            btnResetGame.Text = "IGRAJ ZNOVA";
             btnResetGame.UseVisualStyleBackColor = true;
             btnResetGame.Click += btnResetGame_Click;
+            // 
+            // btnPravila
+            // 
+            btnPravila.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold);
+            btnPravila.Location = new Point(515, 516);
+            btnPravila.Name = "btnPravila";
+            btnPravila.Size = new Size(75, 23);
+            btnPravila.TabIndex = 16;
+            btnPravila.Text = "PRAVILA";
+            btnPravila.UseVisualStyleBackColor = true;
+            btnPravila.Click += btnPravila_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(778, 578);
+            BackColor = Color.PapayaWhip;
+            ClientSize = new Size(804, 578);
+            Controls.Add(btnPravila);
             Controls.Add(btnResetGame);
             Controls.Add(lblRacunalnikStranski);
             Controls.Add(lblIgralecStranski);
@@ -184,7 +201,7 @@
             Controls.Add(pbIgralecStranskiKup);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Vojna - igra s Kartami";
             ((System.ComponentModel.ISupportInitialize)pbIgralecStranskiKup).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbIgralec).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbRacunalnikStranskiKup).EndInit();
@@ -206,5 +223,6 @@
         private Label lblIgralecStranski;
         private Label lblRacunalnikStranski;
         private Button btnResetGame;
+        private Button btnPravila;
     }
 }
